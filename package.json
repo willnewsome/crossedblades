@@ -1,0 +1,16 @@
+{
+  "name": "crossed-blades",
+  "version": "1.0.0",
+  "description": "A strategic turn-based dueling game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

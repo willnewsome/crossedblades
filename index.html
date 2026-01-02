@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crossed Blades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Crimson Text', Georgia, serif;
+      background: #0a0908;
+      background-image: 
+        radial-gradient(ellipse at top, #1a1511 0%, transparent 50%),
+        radial-gradient(ellipse at bottom, #1a1511 0%, transparent 50%);
+      min-height: 100vh;
+      color: #c9b99a;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    h1 {
+      font-family: 'Cinzel', serif;
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 5px;
+      color: #d4a855;
+      text-shadow: 0 0 20px rgba(212, 168, 85, 0.3);
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+    
+    .subtitle {
+      font-family: 'Cinzel', serif;
+      text-align: center;
+      color: #6b5d4d;
+      margin-bottom: 25px;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    
+    .screen {
+      display: none;
+    }
+    
+    .screen.active {
+      display: block;
+    }
+    
+    button {
+      font-family: 'Cinzel', serif;
+      padding: 14px 28px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    
+    button:hover {
+      transform: translateY(-1px);
+    }
+    
+    button:active {
+      transform: translateY(0);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(180deg, #8b7355 0%, #5c4a3a 100%);
+      color: #f0e6d3;
+      border: 1px solid #a08060;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #9d8465 0%, #6b5848 100%);
+      box-shadow: 0 4px 20px rgba(212, 168, 85, 0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: #a08060;
+      border: 1px solid #5c4a3a;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(92, 74, 58, 0.3);
+      border-color: #a08060;
+    }
+    
+    input {
+      font-family: 'Crimson Text', Georgia, serif;
+      padding: 14px;
+      font-size: 1.1rem;
+      border: 1px solid #3d3229;
+      border-radius: 2px;
+      background: #151210;
+      color: #c9b99a;
+      width: 100%;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    input:focus {
+      outline: none;
+      border-color: #8b7355;
+      box-shadow: 0 0 10px rgba(139, 115, 85, 0.2);
+    }
+    
+    input::placeholder {
+      color: #5c4a3a;
+      font-style: italic;
+    }
+    
+    .menu-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+    
+    .decoration {
+      text-align: center;
+      color: #2a231c;
+      margin: 20px 0;
+      font-size: 0.9rem;
+      letter-spacing: 5px;
+    }
+    
+    .room-code {
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      text-align: center;
+      color: #d4a855;
+      background: #151210;
+      padding: 20px;
+      border-radius: 2px;
+      margin: 20px 0;
+      letter-spacing: 12px;
+      border: 1px solid #3d3229;
+      text-shadow: 0 0 20px rgba(212, 168, 85, 0.3);
+    }
+    
+    .waiting-text {
+      text-align: center;
+      color: #5c4a3a;
+      font-style: italic;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    .player-status {
+      background: linear-gradient(180deg, #1a1511 0%, #12100d 100%);
+      padding: 15px 18px;
+      border-radius: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      border: 1px solid #2a231c;
+    }
+    
+    .player-status.self {
+      border-left: 3px solid #8b7355;
+    }
+    
+    .player-status.opponent {
+      border-left: 3px solid #4a6670;
+    }
+    
+    .player-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #d4a855;
+    }
+    
+    .player-stats {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    
+    .stat {
+      text-align: center;
+    }
+    
+    .stat-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      color: #5c4a3a;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    
+    .stat-value {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    
+    .hp-value {
+      color: #7a9f7a;
+    }
+    
+    .hp-value.low {
+      color: #c9a855;
+    }
+    
+    .hp-value.critical {
+      color: #a85454;
+    }
+    
+    .momentum-value {
+      color: #7a8fa8;
+    }
+    
+    .turn-indicator {
+      font-family: 'Cinzel', serif;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #5c4a3a;
+      padding: 12px;
+      margin: 10px 0;
+      letter-spacing: 2px;
+    }
+    
+    .moves-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .move-btn {
+      padding: 18px 12px;
+      font-size: 0.9rem;
+      background: linear-gradient(180deg, #1a1511 0%, #12100d 100%);
+      border: 1px solid #2a231c;
+      color: #8a7a66;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .move-btn:hover:not(:disabled) {
+      border-color: #5c4a3a;
+      color: #c9b99a;
+      background: linear-gradient(180deg, #221c17 0%, #1a1511 100%);
+    }
+    
+    .move-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .move-btn.selected {
+      border-color: #d4a855;
+      background: linear-gradient(180deg, #2a231c 0%, #1a1511 100%);
+      color: #d4a855;
+      box-shadow: 0 0 15px rgba(212, 168, 85, 0.15);
+    }
+    
+    .move-name {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    
+    .move-desc {
+      font-family: 'Crimson Text', serif;
+      font-size: 0.75rem;
+      color: #5c4a3a;
+      text-transform: none;
+      letter-spacing: 0;
+      font-style: italic;
+    }
+    
+    .move-btn.selected .move-desc {
+      color: #a08060;
+    }
+    
+    .move-btn.full-width {
+      grid-column: span 2;
+    }
+    
+    .status-message {
+      font-family: 'Cinzel', serif;
+      text-align: center;
+      padding: 15px;
+      background: #151210;
+      border-radius: 2px;
+      margin-top: 15px;
+      border: 1px solid #2a231c;
+      color: #8a7a66;
+      letter-spacing: 1px;
+    }
+    
+    .result-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 9, 8, 0.95);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    
+    .result-content {
+      background: #12100d;
+      padding: 30px;
+      border-radius: 2px;
+      max-width: 450px;
+      width: 100%;
+      border: 1px solid #2a231c;
+    }
+    
+    .result-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: #5c4a3a;
+      margin-bottom: 20px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+    
+    .result-moves {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .result-player {
+      text-align: center;
+    }
+    
+    .result-player-name {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 0.85rem;
+      color: #a08060;
+    }
+    
+    .result-move {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: #d4a855;
+      text-transform: capitalize;
+    }
+    
+    .result-effects {
+      background: #0a0908;
+      padding: 15px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+      border: 1px solid #1a1511;
+    }
+    
+    .result-effect {
+      margin: 6px 0;
+      font-size: 0.95rem;
+    }
+    
+    .damage {
+      color: #a85454;
+    }
+    
+    .blocked {
+      color: #9a7acc;
+    }
+    
+    .dodged {
+      color: #5a9a8a;
+    }
+    
+    .momentum-change {
+      color: #7a8fa8;
+    }
+    
+    .game-over-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+    
+    .winner {
+      color: #d4a855;
+      text-shadow: 0 0 30px rgba(212, 168, 85, 0.4);
+    }
+    
+    .draw {
+      color: #a08060;
+    }
+    
+    .hidden {
+      display: none !important;
+    }
+    
+    .rules-btn {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      font-family: 'Cinzel', serif;
+      background: transparent;
+      border: 1px solid #3d3229;
+      color: #5c4a3a;
+      padding: 8px 15px;
+      font-size: 0.75rem;
+      border-radius: 2px;
+      letter-spacing: 2px;
+    }
+    
+    .rules-btn:hover {
+      border-color: #5c4a3a;
+      color: #a08060;
+    }
+    
+    .rules-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 9, 8, 0.97);
+      z-index: 200;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    
+    .rules-content {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #12100d;
+      padding: 30px;
+      border-radius: 2px;
+      border: 1px solid #2a231c;
+    }
+    
+    .rules-content h2 {
+      font-family: 'Cinzel', serif;
+      color: #d4a855;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+    }
+    
+    .rules-content h3 {
+      font-family: 'Cinzel', serif;
+      color: #a08060;
+      margin: 20px 0 10px;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+    
+    .rules-content p, .rules-content li {
+      color: #8a7a66;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    
+    .rules-content ul {
+      padding-left: 20px;
+    }
+    
+    .rules-content strong {
+      color: #c9b99a;
+    }
+    
+    .rules-content em {
+      color: #6b5d4d;
+    }
+    
+    .close-rules {
+      margin-top: 25px;
+      width: 100%;
+    }
+    
+    .vs-divider {
+      font-family: 'Cinzel', serif;
+      text-align: center;
+      font-size: 1.2rem;
+      color: #3d3229;
+    }
+    
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .btn-row button {
+      flex: 1;
+    }
+    
+    .error-message {
+      background: #2a1515;
+      color: #d4a0a0;
+      padding: 12px;
+      border-radius: 2px;
+      margin-bottom: 15px;
+      text-align: center;
+      border: 1px solid #4a2020;
+    }
+    
+    .back-btn {
+      margin-bottom: 20px;
+      padding: 10px 20px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <button class="rules-btn" onclick="showRules()">RULES</button>
+  
+  <div class="container">
+    <h1>Crossed Blades</h1>
+    <p class="subtitle">A Duel of Steel & Wits</p>
+    
+    <!-- Menu Screen -->
+    <div id="menuScreen" class="screen active">
+      <div class="decoration">⚔ ✦ ⚔</div>
+      <div class="menu-form">
+        <input type="text" id="playerNameInput" placeholder="Your Name" maxlength="12">
+        <button class="btn-primary" onclick="createRoom()">Create Room</button>
+        <button class="btn-secondary" onclick="showJoinScreen()">Join Room</button>
+      </div>
+      <div class="decoration">✦ ⚜ ✦</div>
+    </div>
+    
+    <!-- Join Screen -->
+    <div id="joinScreen" class="screen">
+      <button class="btn-secondary back-btn" onclick="showMenu()">← Back</button>
+      <div class="menu-form">
+        <input type="text" id="joinNameInput" placeholder="Your Name" maxlength="12">
+        <input type="text" id="roomCodeInput" placeholder="Room Code" maxlength="4" style="text-transform: uppercase; letter-spacing: 8px; font-family: 'Cinzel', serif;">
+        <div id="joinError" class="error-message hidden"></div>
+        <button class="btn-primary" onclick="joinRoom()">Enter the Arena</button>
+      </div>
+    </div>
+    
+    <!-- Waiting Screen -->
+    <div id="waitingScreen" class="screen">
+      <p style="text-align: center; margin-bottom: 10px; color: #5c4a3a;">Share this code with your opponent:</p>
+      <div class="room-code" id="displayRoomCode">----</div>
+      <p class="waiting-text">Awaiting challenger...</p>
+    </div>
+    
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+      <div class="player-status opponent" id="opponentStatus">
+        <div class="player-name" id="opponentName">Opponent</div>
+        <div class="player-stats">
+          <div class="stat">
+            <div class="stat-label">Health</div>
+            <div class="stat-value hp-value" id="opponentHp">15</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Momentum</div>
+            <div class="stat-value momentum-value" id="opponentMomentum">0</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="turn-indicator">Turn <span id="turnNumber">1</span></div>
+      
+      <div class="player-status self" id="selfStatus">
+        <div class="player-name" id="selfName">You</div>
+        <div class="player-stats">
+          <div class="stat">
+            <div class="stat-label">Health</div>
+            <div class="stat-value hp-value" id="selfHp">15</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Momentum</div>
+            <div class="stat-value momentum-value" id="selfMomentum">0</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="moves-container" id="movesContainer">
+        <button class="move-btn" data-move="strike" onclick="selectMove('strike')">
+          <span class="move-name">Strike</span>
+          <span class="move-desc">3 damage, +1 momentum</span>
+        </button>
+        <button class="move-btn" data-move="thrust" onclick="selectMove('thrust')">
+          <span class="move-name">Thrust</span>
+          <span class="move-desc">3+momentum damage</span>
+        </button>
+        <button class="move-btn" data-move="parry" onclick="selectMove('parry')">
+          <span class="move-name">Parry</span>
+          <span class="move-desc">Defeats Strike</span>
+        </button>
+        <button class="move-btn" data-move="sidestep" onclick="selectMove('sidestep')">
+          <span class="move-name">Sidestep</span>
+          <span class="move-desc">Defeats Thrust</span>
+        </button>
+        <button class="move-btn full-width" data-move="feint" onclick="selectMove('feint')">
+          <span class="move-name">Feint</span>
+          <span class="move-desc">4 damage against Parry or Sidestep</span>
+        </button>
+      </div>
+      
+      <div class="status-message" id="statusMessage">Choose your action</div>
+    </div>
+  </div>
+  
+  <!-- Result Overlay -->
+  <div id="resultOverlay" class="result-overlay hidden">
+    <div class="result-content">
+      <div id="roundResult">
+        <div class="result-title">Exchange</div>
+        <div class="result-moves">
+          <div class="result-player">
+            <div class="result-player-name" id="resultSelfName">You</div>
+            <div class="result-move" id="resultSelfMove">Strike</div>
+          </div>
+          <div class="vs-divider">⚔</div>
+          <div class="result-player">
+            <div class="result-player-name" id="resultOpponentName">Opponent</div>
+            <div class="result-move" id="resultOpponentMove">Parry</div>
+          </div>
+        </div>
+        <div class="result-effects" id="resultEffects"></div>
+        <button class="btn-primary" style="width: 100%;" onclick="closeResult()">Continue</button>
+      </div>
+      
+      <div id="gameOverResult" class="hidden">
+        <div class="game-over-title" id="gameOverTitle">Victory</div>
+        <div class="result-moves">
+          <div class="result-player">
+            <div class="result-player-name" id="finalSelfName">You</div>
+            <div class="result-move" id="finalSelfMove">Strike</div>
+          </div>
+          <div class="vs-divider">⚔</div>
+          <div class="result-player">
+            <div class="result-player-name" id="finalOpponentName">Opponent</div>
+            <div class="result-move" id="finalOpponentMove">Parry</div>
+          </div>
+        </div>
+        <div class="result-effects" id="finalEffects"></div>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="requestRematch()">Rematch</button>
+          <button class="btn-secondary" onclick="backToMenu()">Leave</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Rules Overlay -->
+  <div id="rulesOverlay" class="rules-overlay hidden">
+    <div class="rules-content">
+      <h2>The Art of the Duel</h2>
+      
+      <h3>Victory Condition</h3>
+      <p>Reduce your opponent's health to zero. Both duelists select actions secretly, then reveal simultaneously.</p>
+      
+      <h3>Attributes</h3>
+      <ul>
+        <li><strong>Health:</strong> 15 — When this reaches zero, you fall.</li>
+        <li><strong>Momentum:</strong> 0 to 3 — Required for Thrust.</li>
+      </ul>
+      
+      <h3>Actions</h3>
+      <ul>
+        <li><strong>Strike:</strong> Deal 3 damage, gain +1 momentum. <em>Defeated by Parry.</em></li>
+        <li><strong>Thrust:</strong> Deal 3 + momentum damage, reset momentum. Requires momentum > 0. <em>Defeated by Sidestep.</em></li>
+        <li><strong>Parry:</strong> Against Strike: block, deal 2 counter-damage, gain +2 momentum.</li>
+        <li><strong>Sidestep:</strong> Against Thrust: evade, gain +2 momentum. Against Strike: take damage.</li>
+        <li><strong>Feint:</strong> Against Parry or Sidestep: deal 4 damage, gain +1 momentum.</li>
+      </ul>
+      
+      <button class="btn-primary close-rules" onclick="hideRules()">Return to Battle</button>
+    </div>
+  </div>
+  
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    
+    let myId = null;
+    let opponentId = null;
+    let myName = 'Duelist';
+    let opponentName = 'Opponent';
+    let selectedMove = null;
+    let myMomentum = 0;
+    let currentTurn = 1;
+    
+    // Screen management
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+    }
+    
+    function showMenu() {
+      showScreen('menuScreen');
+    }
+    
+    function showJoinScreen() {
+      showScreen('joinScreen');
+      document.getElementById('joinError').classList.add('hidden');
+    }
+    
+    function showRules() {
+      document.getElementById('rulesOverlay').classList.remove('hidden');
+    }
+    
+    function hideRules() {
+      document.getElementById('rulesOverlay').classList.add('hidden');
+    }
+    
+    // Game actions
+    function createRoom() {
+      const name = document.getElementById('playerNameInput').value.trim() || 'Duelist';
+      myName = name;
+      socket.emit('createRoom', name);
+    }
+    
+    function joinRoom() {
+      const name = document.getElementById('joinNameInput').value.trim() || 'Duelist';
+      const roomCode = document.getElementById('roomCodeInput').value.trim().toUpperCase();
+      
+      if (roomCode.length !== 4) {
+        document.getElementById('joinError').textContent = 'Enter a 4-character room code';
+        document.getElementById('joinError').classList.remove('hidden');
+        return;
+      }
+      
+      myName = name;
+      socket.emit('joinRoom', { roomCode, playerName: name });
+    }
+    
+    function selectMove(move) {
+      if (move === 'thrust' && myMomentum <= 0) return;
+      
+      selectedMove = move;
+      
+      document.querySelectorAll('.move-btn').forEach(btn => btn.classList.remove('selected'));
+      document.querySelector(`[data-move="${move}"]`).classList.add('selected');
+      
+      socket.emit('submitMove', move);
+    }
+    
+    function updateMoveButtons() {
+      const thrustBtn = document.querySelector('[data-move="thrust"]');
+      thrustBtn.disabled = myMomentum <= 0;
+    }
+    
+    function updateHpClass(element, hp) {
+      element.classList.remove('low', 'critical');
+      if (hp <= 3) element.classList.add('critical');
+      else if (hp <= 7) element.classList.add('low');
+    }
+    
+    function formatEffects(effects) {
+      return effects.map(e => {
+        switch(e.type) {
+          case 'blocked':
+            return `<div class="result-effect blocked">${e.player}'s ${e.move} was parried</div>`;
+          case 'dodged':
+            return `<div class="result-effect dodged">${e.player}'s ${e.move} was evaded</div>`;
+          case 'damage':
+            return `<div class="result-effect damage">${e.player} suffers ${e.amount} damage</div>`;
+          case 'momentum':
+            return `<div class="result-effect momentum-change">${e.player} gains +${e.amount} momentum</div>`;
+          case 'momentum_loss':
+            return `<div class="result-effect momentum-change">${e.player} loses ${e.amount} momentum</div>`;
+          case 'reset':
+            return `<div class="result-effect momentum-change">${e.player}'s momentum resets</div>`;
+          default:
+            return '';
+        }
+      }).join('');
+    }
+    
+    function closeResult() {
+      document.getElementById('resultOverlay').classList.add('hidden');
+      document.getElementById('statusMessage').textContent = 'Choose your action';
+      selectedMove = null;
+      document.querySelectorAll('.move-btn').forEach(btn => btn.classList.remove('selected'));
+      updateMoveButtons();
+    }
+    
+    function requestRematch() {
+      socket.emit('rematch');
+      document.getElementById('gameOverTitle').textContent = 'Awaiting opponent...';
+    }
+    
+    function backToMenu() {
+      document.getElementById('resultOverlay').classList.add('hidden');
+      location.reload();
+    }
+    
+    // Socket events
+    socket.on('roomCreated', ({ roomCode, playerId }) => {
+      myId = playerId;
+      document.getElementById('displayRoomCode').textContent = roomCode;
+      showScreen('waitingScreen');
+    });
+    
+    socket.on('error', (message) => {
+      const joinError = document.getElementById('joinError');
+      joinError.textContent = message;
+      joinError.classList.remove('hidden');
+    });
+    
+    socket.on('gameStart', (gameState) => {
+      const playerIds = Object.keys(gameState.players);
+      
+      playerIds.forEach(id => {
+        if (id === myId) {
+          myName = gameState.players[id].name;
+          document.getElementById('selfName').textContent = myName;
+          document.getElementById('selfHp').textContent = gameState.players[id].hp;
+          document.getElementById('selfMomentum').textContent = gameState.players[id].momentum;
+          myMomentum = gameState.players[id].momentum;
+        } else {
+          opponentId = id;
+          opponentName = gameState.players[id].name;
+          document.getElementById('opponentName').textContent = opponentName;
+          document.getElementById('opponentHp').textContent = gameState.players[id].hp;
+          document.getElementById('opponentMomentum').textContent = gameState.players[id].momentum;
+        }
+      });
+      
+      if (!myId) {
+        myId = playerIds.find(id => gameState.players[id].name === myName);
+        opponentId = playerIds.find(id => id !== myId);
+        if (opponentId) {
+          opponentName = gameState.players[opponentId].name;
+          document.getElementById('opponentName').textContent = opponentName;
+        }
+      }
+      
+      currentTurn = gameState.turn;
+      document.getElementById('turnNumber').textContent = currentTurn;
+      document.getElementById('statusMessage').textContent = 'Choose your action';
+      selectedMove = null;
+      document.querySelectorAll('.move-btn').forEach(btn => btn.classList.remove('selected'));
+      updateMoveButtons();
+      showScreen('gameScreen');
+    });
+    
+    socket.on('moveConfirmed', (move) => {
+      document.getElementById('statusMessage').textContent = `${move.charAt(0).toUpperCase() + move.slice(1)} chosen. Awaiting opponent...`;
+    });
+    
+    socket.on('opponentReady', () => {
+      if (selectedMove) {
+        document.getElementById('statusMessage').textContent = 'Both ready. Resolving...';
+      } else {
+        document.getElementById('statusMessage').textContent = 'Opponent is ready. Choose your action.';
+      }
+    });
+    
+    socket.on('roundResult', (result) => {
+      const myState = result.states[myId];
+      const oppState = result.states[opponentId];
+      
+      // Update game state
+      document.getElementById('selfHp').textContent = myState.hp;
+      document.getElementById('selfMomentum').textContent = myState.momentum;
+      document.getElementById('opponentHp').textContent = oppState.hp;
+      document.getElementById('opponentMomentum').textContent = oppState.momentum;
+      myMomentum = myState.momentum;
+      currentTurn = result.turn;
+      document.getElementById('turnNumber').textContent = currentTurn;
+      
+      updateHpClass(document.getElementById('selfHp'), myState.hp);
+      updateHpClass(document.getElementById('opponentHp'), oppState.hp);
+      
+      // Show result
+      document.getElementById('resultSelfName').textContent = myName;
+      document.getElementById('resultOpponentName').textContent = opponentName;
+      document.getElementById('resultSelfMove').textContent = result.moves[myId];
+      document.getElementById('resultOpponentMove').textContent = result.moves[opponentId];
+      document.getElementById('resultEffects').innerHTML = formatEffects(result.effects) || '<div class="result-effect" style="color:#5c4a3a;font-style:italic;">Neither blade found its mark.</div>';
+      
+      if (result.gameOver) {
+        document.getElementById('roundResult').classList.add('hidden');
+        document.getElementById('gameOverResult').classList.remove('hidden');
+        
+        document.getElementById('finalSelfName').textContent = myName;
+        document.getElementById('finalOpponentName').textContent = opponentName;
+        document.getElementById('finalSelfMove').textContent = result.moves[myId];
+        document.getElementById('finalOpponentMove').textContent = result.moves[opponentId];
+        document.getElementById('finalEffects').innerHTML = formatEffects(result.effects);
+        
+        const titleEl = document.getElementById('gameOverTitle');
+        if (result.winner === null) {
+          titleEl.textContent = 'Mutual Destruction';
+          titleEl.className = 'game-over-title draw';
+        } else if (result.winner === myId) {
+          titleEl.textContent = 'Victory';
+          titleEl.className = 'game-over-title winner';
+        } else {
+          titleEl.textContent = `${opponentName} Prevails`;
+          titleEl.className = 'game-over-title winner';
+        }
+      } else {
+        document.getElementById('roundResult').classList.remove('hidden');
+        document.getElementById('gameOverResult').classList.add('hidden');
+      }
+      
+      document.getElementById('resultOverlay').classList.remove('hidden');
+    });
+    
+    socket.on('opponentWantsRematch', () => {
+      document.getElementById('gameOverTitle').textContent = 'Opponent wants rematch!';
+    });
+    
+    socket.on('opponentLeft', () => {
+      alert('Your opponent has left the arena.');
+      location.reload();
+    });
+  </script>
+</body>
+</html>
